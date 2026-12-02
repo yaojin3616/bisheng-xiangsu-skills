@@ -77,8 +77,8 @@ description: >-
 2. **方案二：片尾金句暴击 + 四连实操混剪（强情绪观点向）**
    - 提取片尾金句原声作为 Hook 主音轨，画面切分混剪 4 组高燃实操镜头，形成“金句听觉锚点 + 实操视觉冲击”，总长 `10s–15s` 后平滑切入正片。
 3. **品牌动效片头 / 片尾（可选）**：
-   - 可调用 `remotion-edit/src/bisheng-motion/` 渲染 BISHENG 品牌动效片头（`4s`）与片尾（`2.5s`）进行前后拼接。
-4. **字幕时间轴重算**：Hook 片段字幕与平移偏移后的正片字幕合并输出同名 `.srt`。
+   - 可直接使用本 Skill 内置的 `resources/` 品牌素材包（详见下方「内置品牌片头片尾素材包」），或按需使用 Remotion 工程 `bisheng-motion/` 重新渲染定制版。
+4. **字幕时间轴重算**：Hook 片段字幕与平移偏移后的正片字幕合并输出同名 `.srt`（若前置了片头，正片及字幕时间轴需同步顺延片头时长）。
 
 ### Step 6：全自动交付校验与原子发布
 发布至 `out/` 前必须通过全部自动化校验：
@@ -91,3 +91,21 @@ description: >-
 ### Step 7：版本归档规范
 - 每次迭代（初剪 → 气口精修 → 运镜 → 钩子包装）前，将上一轮 `out/` 下的 `.mp4`、`.srt`、`*.json` 备份至 `out/v<N>_backup/`。
 - 试看片段放于 `out/钩子预览/`，多方案定稿可集中交付至 `out/双版本交付_*/` 并附简明 `初剪剪辑说明.md`（记录时长、帧数、运镜点位表与 Studio 启动方式）。
+
+
+---
+
+## 三、内置品牌片头片尾素材包 (`resources/`)
+
+本 Skill 自带 BISHENG 与项素实验室（DataElem Lab）标准品牌片头片尾（均为 `1920×1080` · `60fps` · `H.264 + AAC`）：
+
+| 品牌 | 类型 | 文件路径 | 时长 | 说明 |
+| --- | --- | --- | --- | --- |
+| **项素实验室** | 片头 | [`resources/dataelemlab/dataelemlab-intro-4s-beat-final-v4.mp4`](./resources/dataelemlab/dataelemlab-intro-4s-beat-final-v4.mp4) | `4.0s` | 项素实验室标准 4 秒踩点片头 |
+| **项素实验室** | 片尾 | [`resources/dataelemlab/dataelemlab-outro-2.5s.mp4`](./resources/dataelemlab/dataelemlab-outro-2.5s.mp4) | `2.5s` | 项素实验室标准 2.5 秒片尾 |
+| **BISHENG** | 片头（标准版） | [`resources/bisheng/bisheng-intro-4s-scheme2.mp4`](./resources/bisheng/bisheng-intro-4s-scheme2.mp4) | `4.0s` | BISHENG 通用 4 秒动效片头 |
+| **BISHENG** | 片尾（标准版） | [`resources/bisheng/bisheng-outro-2.5s-scheme2.mp4`](./resources/bisheng/bisheng-outro-2.5s-scheme2.mp4) | `2.5s` | BISHENG 通用 2.5 秒动效片尾 |
+| **BISHENG** | 片头（政企/SOE 版） | [`resources/bisheng/bisheng-intro-4s-soe.mp4`](./resources/bisheng/bisheng-intro-4s-soe.mp4) | `4.0s` | BISHENG 政企/国央企场景 4 秒片头 |
+| **BISHENG** | 片尾（政企/SOE 版） | [`resources/bisheng/bisheng-outro-2.5s-soe.mp4`](./resources/bisheng/bisheng-outro-2.5s-soe.mp4) | `3.2s` | BISHENG 政企/国央企场景 3.2 秒片尾 |
+
+> **拼接注意事项**：由于素材包为 `1920×1080 @ 60fps`，与 `2880×1720 @ 30fps`（或其他规格）正片拼接前，需先将片头/片尾统一转码匹配正片参数（如 `scale=2880:1720:force_original_aspect_ratio=decrease,pad=2880:1720:(ow-iw)/2:(oh-ih)/2,fps=30`、`48kHz` 立体声 AAC、`-video_track_timescale 30000`），再用 `ffconcat` 无损拼接。

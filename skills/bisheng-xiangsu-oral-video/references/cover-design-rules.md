@@ -21,9 +21,12 @@
 
 > 参考案例：[`examples/cover-bisheng-3x4.jpg`](../examples/cover-bisheng-3x4.jpg)
 
-### 1. 固定视觉基底
-- **固定背景**：深邃皇家蓝 / 钴蓝科技渐变背景（带柔和局部蓝光高光，顶部右侧带大号半透明深蓝 `BISHENG` 背景水印）。
-- **固定品牌角标**：左上角放置圆角矩形蓝底白字 `BISHENG` 品牌 Logo 胶囊。
+### 1. 固定视觉基底（已内置三尺寸纯净底图，每次直接复用）
+- **内置固定底图**（已去除全部前景字、UI 与人物，保留深邃皇家蓝/钴蓝科技渐变、左上角 `BISHENG` Logo 胶囊与右上角半透明 `BISHENG` 水印）：
+  - `3:4` 竖版底图：[`resources/bisheng/cover-bg-3x4.jpg`](../resources/bisheng/cover-bg-3x4.jpg)
+  - `4:3` 横版底图：[`resources/bisheng/cover-bg-4x3.jpg`](../resources/bisheng/cover-bg-4x3.jpg)
+  - `16:9` 宽屏底图：[`resources/bisheng/cover-bg-16x9.jpg`](../resources/bisheng/cover-bg-16x9.jpg)
+- **使用方式**：每次制作 BISHENG 封面时，直接以对应比例的内置底图作为画布（或图像编辑基准图），只叠加主标题、真实产品截图卡片、右下角白边人物抠图与左下角价值主张。
 
 ### 2. 版式与元素规范
 - **主标题区**（竖版居上 / 横版居左上）：

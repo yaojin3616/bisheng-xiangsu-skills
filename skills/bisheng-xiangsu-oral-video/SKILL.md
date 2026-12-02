@@ -119,7 +119,7 @@ description: >-
 
 1. **三尺寸硬性交付**：每次生成视频封面，**必须**同时输出 **`3:4`**、**`4:3`**、**`16:9`** 三种比例，且横版需按横版安全区重新构图，严禁直接拉伸或机械裁切。
 2. **BISHENG 品牌封面**（参考案例：[`examples/cover-bisheng-3x4.jpg`](./examples/cover-bisheng-3x4.jpg)）：
-   - **固定深蓝背景**：深邃皇家蓝/钴蓝科技渐变 + 顶部右侧半透明 `BISHENG` 水印 + 左上角蓝底白字 `BISHENG` Logo 胶囊。
+   - **固定深蓝底图直接复用**：已内置三尺寸纯净底图 [`cover-bg-3x4.jpg`](./resources/bisheng/cover-bg-3x4.jpg)、[`cover-bg-4x3.jpg`](./resources/bisheng/cover-bg-4x3.jpg)、[`cover-bg-16x9.jpg`](./resources/bisheng/cover-bg-16x9.jpg)（含深蓝渐变、左上角 `BISHENG` Logo 胶囊与右上角半透明 `BISHENG` 水印），每次生图/排版直接基于对应底图叠加前景。
    - 冰蓝斜体英文/版本号 + 超大纯白粗黑体主标题 + 左侧真实产品截图卡片 + 右下角白边贴纸风人物抠图 + 左下角两行白色价值主张。
 3. **项素实验室 (DataElem Lab) 封面**（参考案例：[`examples/cover-xiangsu-lab-3x4.jpg`](./examples/cover-xiangsu-lab-3x4.jpg)）：
    - 纯白/浅灰底色 + 青蓝色喷溅笔刷与手绘强调短线 + 右上角双圆角胶囊标签（如 `已开源` / `AI零基础教程`）。

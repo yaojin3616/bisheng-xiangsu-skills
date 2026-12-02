@@ -109,3 +109,18 @@ description: >-
 | **BISHENG** | 片尾（政企/SOE 版） | [`resources/bisheng/bisheng-outro-2.5s-soe.mp4`](./resources/bisheng/bisheng-outro-2.5s-soe.mp4) | `3.2s` | BISHENG 政企/国央企场景 3.2 秒片尾 |
 
 > **拼接注意事项**：由于素材包为 `1920×1080 @ 60fps`，与 `2880×1720 @ 30fps`（或其他规格）正片拼接前，需先将片头/片尾统一转码匹配正片参数（如 `scale=2880:1720:force_original_aspect_ratio=decrease,pad=2880:1720:(ow-iw)/2:(oh-ih)/2,fps=30`、`48kHz` 立体声 AAC、`-video_track_timescale 30000`），再用 `ffconcat` 无损拼接。
+
+
+---
+
+## 四、双品牌封面生图规范（必出 `3:4`、`4:3`、`16:9` 三尺寸）
+
+> 完整排版细则与多尺寸适配规则见 [cover-design-rules.md](./references/cover-design-rules.md)。
+
+1. **三尺寸硬性交付**：每次生成视频封面，**必须**同时输出 **`3:4`**、**`4:3`**、**`16:9`** 三种比例，且横版需按横版安全区重新构图，严禁直接拉伸或机械裁切。
+2. **BISHENG 品牌封面**（参考案例：[`examples/cover-bisheng-3x4.jpg`](./examples/cover-bisheng-3x4.jpg)）：
+   - **固定深蓝背景**：深邃皇家蓝/钴蓝科技渐变 + 顶部右侧半透明 `BISHENG` 水印 + 左上角蓝底白字 `BISHENG` Logo 胶囊。
+   - 冰蓝斜体英文/版本号 + 超大纯白粗黑体主标题 + 左侧真实产品截图卡片 + 右下角白边贴纸风人物抠图 + 左下角两行白色价值主张。
+3. **项素实验室 (DataElem Lab) 封面**（参考案例：[`examples/cover-xiangsu-lab-3x4.jpg`](./examples/cover-xiangsu-lab-3x4.jpg)）：
+   - 纯白/浅灰底色 + 青蓝色喷溅笔刷与手绘强调短线 + 右上角双圆角胶囊标签（如 `已开源` / `AI零基础教程`）。
+   - 微倾斜深黑到钴蓝渐变粗斜体主标 + 多端真实产品截图斜放 + 居中偏下白边贴纸风互动人物抠图。
